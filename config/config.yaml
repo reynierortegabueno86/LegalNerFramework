@@ -1,0 +1,358 @@
+# =============================================================================
+# LegalNerFramework - Configuración Principal
+# Bilingual NER system for EU legal documents (Spanish / English)
+# =============================================================================
+
+proyecto:
+  nombre: "LegalNerFramework"
+  version: "2.0.0"
+  idioma: "es"  # "es" or "en" — overridable via --idioma CLI flag
+  descripcion: "Research framework for NER on EU legal documents (ES/EN)"
+
+# --- Rutas ---
+rutas:
+  documentos_raw: "data/raw_documents/"
+  salida: "data/output/"
+  modelos: "data/models/"
+  cache: "data/cache/"
+
+# --- Módulo 1: Ingesta de Documentos ---
+ingesta:
+  encoding: "utf-8"
+  max_longitud_oracion: 512
+  min_longitud_oracion: 5
+  eliminar_boilerplate: true
+  es:
+    spacy_model: "es_core_news_lg"
+    stanza_model: "es"
+    patrones_boilerplate:
+      - "^Diario Oficial.*$"
+      - "^ISSN.*$"
+      - "^Página \\d+.*$"
+      - "^©.*$"
+  en:
+    spacy_model: "en_core_web_lg"
+    stanza_model: "en"
+    patrones_boilerplate:
+      - "^Official Journal.*$"
+      - "^ISSN.*$"
+      - "^Page \\d+.*$"
+      - "^©.*$"
+
+# --- Módulo 2: Extracción por Reglas ---
+reglas:
+  confianza_minima: 0.85
+  max_longitud_entidad: 200
+  salida: "data/output/candidate_entities.json"
+
+# --- Módulo 3: Descubrimiento por Embeddings ---
+embeddings:
+  modelo: "paraphrase-multilingual-MiniLM-L12-v2"
+  n_clusters: 30
+  min_frecuencia: 2
+  min_cluster_size: 3
+  umbral_similitud: 0.75
+  salida: "data/output/entity_clusters.json"
+  es:
+    modelo_legal: "jinaai/jina-embeddings-v2-base-es"
+  en:
+    modelo_legal: "jinaai/jina-embeddings-v2-base-en"
+
+# --- Módulo 4: Clasificador LLM ---
+llm:
+  proveedor: "openai"  # openai, anthropic, local
+  modelo: "gpt-5.2"
+  temperatura: 0.1
+  max_tokens: 500
+  batch_size: 10
+  confianza_minima: 0.7
+  max_reintentos: 3
+  salida: "data/output/llm_entity_labels.json"
+  api_key: "${OPENAI_API_KEY}"  # Set via environment variable
+  # Para Anthropic:
+  # modelo: "claude-sonnet-4-20250514"
+  #antrhopic_api_key: "sk-anthropic-xxxxxx"  # Asegúrate de configurar esta variable de entorno
+  # Para local (Ollama):
+  # modelo: "llama3"
+  # ollama_api_key: "sk-ollama-xxxxxx"  # Asegúrate de configurar esta variable de entorno
+  # together_api_key: "sk-together-xxxxxx"  # Asegúrate de configurar esta variable de entorno
+  base_url: https://api.openai.com/v1
+  cache:
+    habilitado: true
+    modo: "exact"  # "exact" or "fuzzy"
+    umbral_similitud: 0.95  # only used when modo=fuzzy
+
+# --- Módulo 5: Supervisión Débil ---
+supervision_debil:
+  estrategia: "confianza_ponderada"  # mayoria, confianza_ponderada
+  pesos:
+    reglas: 0.9
+    llm: 0.8
+    embeddings: 0.6
+  umbral_acuerdo: 0.6
+  salida: "data/output/silver_dataset.jsonl"
+
+# --- Módulo 6: Entrenamiento NER ---
+entrenamiento:
+  epochs: 15
+  batch_size: 16
+  learning_rate: 5.0e-5
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+  max_length: 256
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  early_stopping_patience: 3
+  salida_modelo: "data/models/ner_model/"
+  salida_metricas: "data/output/training_metrics.json"
+  salida_dashboard_training: "data/output/training_dashboard.html"
+  es:
+    modelo_base: "dccuchile/bert-base-spanish-wwm-cased"  # BETO
+  en:
+    modelo_base: "distilbert-base-cased"
+
+# --- Hyperparameter Optimization (HPO) ---
+hpo:
+  n_trials: 20
+  timeout_sec: null  # optional: max seconds for entire study
+  metric: "f1"
+  salida: "data/output/hpo_report.json"
+  salida_dashboard: "data/output/hpo_dashboard.html"
+  search_space:
+    learning_rate_min: 1.0e-5
+    learning_rate_max: 5.0e-4
+    batch_size_choices: [8, 16]
+    epochs_min: 3
+    epochs_max: 15
+    warmup_ratio_min: 0.0
+    warmup_ratio_max: 0.3
+    weight_decay_min: 0.0
+    weight_decay_max: 0.1
+    max_length_choices: [128, 256]
+
+# --- Módulo 7: Bootstrapping Iterativo ---
+bootstrapping:
+  max_iteraciones: 5
+  umbral_confianza: 0.9
+  min_nuevas_entidades: 10
+  salida: "data/output/bootstrap_log.json"
+
+# --- Módulo 8: Aprendizaje Activo ---
+aprendizaje_activo:
+  confianza_min: 0.4
+  confianza_max: 0.6
+  max_muestras: 100
+  salida: "data/output/annotation_candidates.json"
+
+# --- Módulo 9: Descubrimiento de Entidades ---
+descubrimiento:
+  umbral_novedad: 0.3
+  min_miembros_cluster: 3
+  max_nuevos_tipos: 10
+  salida: "data/output/new_entity_candidates.json"
+
+# --- Módulo 10: Evaluación ---
+evaluacion:
+  usar_bertscore: true
+  usar_llm_juez: true
+  modelo_bertscore: "bert-base-multilingual-cased"
+  salida_reporte: "data/output/evaluation_report.json"
+  salida_dashboard: "data/output/evaluation_dashboard.html"
+
+# --- Módulo 11: Grafo de Conocimiento ---
+grafo:
+  umbral_similitud: 0.85
+  salida: "data/output/entity_graph.json"
+
+# --- Seguimiento de Experimentos ---
+experimentos:
+  backend: "mlflow"  # mlflow, wandb
+  mlflow_uri: "data/mlruns"
+  nombre_experimento: "legal_ner"
+
+# --- Ontología Inicial ---
+ontologia:
+  tipos:
+    ORG_PUBLIC:
+      es:
+        descripcion: "Organización pública o institución gubernamental"
+        ejemplos: ["Comisión Europea", "Parlamento Europeo", "Consejo de la UE"]
+      en:
+        descripcion: "Public organization or governmental institution"
+        ejemplos: ["European Commission", "European Parliament", "Council of the EU"]
+    ORG_COMMERCIAL:
+      es:
+        descripcion: "Organización comercial o empresa privada"
+        ejemplos: ["Google LLC", "Microsoft Corporation"]
+      en:
+        descripcion: "Commercial organization or private company"
+        ejemplos: ["Google LLC", "Microsoft Corporation"]
+    ORG_OTHER:
+      es:
+        descripcion: "Otra organización no clasificada"
+        ejemplos: ["Cruz Roja", "Greenpeace"]
+      en:
+        descripcion: "Other unclassified organization"
+        ejemplos: ["Red Cross", "Greenpeace"]
+    LAW_EU_PRIMARY:
+      es:
+        descripcion: "Derecho primario de la UE (tratados)"
+        ejemplos: ["Tratado de Lisboa", "Tratado de Funcionamiento de la UE"]
+      en:
+        descripcion: "EU primary law (treaties)"
+        ejemplos: ["Treaty of Lisbon", "Treaty on the Functioning of the EU"]
+    LAW_EU_SECONDARY:
+      es:
+        descripcion: "Derecho secundario de la UE (reglamentos, directivas, decisiones)"
+        ejemplos: ["Reglamento (UE) 2016/679", "Directiva 2014/65/UE"]
+      en:
+        descripcion: "EU secondary law (regulations, directives, decisions)"
+        ejemplos: ["Regulation (EU) 2016/679", "Directive 2014/65/EU"]
+    LAW_NATIONAL:
+      es:
+        descripcion: "Legislación nacional de estados miembros"
+        ejemplos: ["Ley Orgánica 3/2018", "Code de commerce"]
+      en:
+        descripcion: "National legislation of member states"
+        ejemplos: ["Data Protection Act 2018", "Code de commerce"]
+    LAW_PART:
+      es:
+        descripcion: "Parte de una ley (artículo, capítulo, sección)"
+        ejemplos: ["artículo 5", "capítulo III", "sección 2"]
+      en:
+        descripcion: "Part of a law (article, chapter, section)"
+        ejemplos: ["Article 5", "Chapter III", "Section 2"]
+    GPE_STATE:
+      es:
+        descripcion: "Estado o país"
+        ejemplos: ["España", "Francia", "Alemania"]
+      en:
+        descripcion: "State or country"
+        ejemplos: ["Spain", "France", "Germany"]
+    GPE_REGION:
+      es:
+        descripcion: "Región geopolítica"
+        ejemplos: ["Cataluña", "Baviera", "Île-de-France"]
+      en:
+        descripcion: "Geopolitical region"
+        ejemplos: ["Catalonia", "Bavaria", "Île-de-France"]
+    LOCATION:
+      es:
+        descripcion: "Ubicación geográfica"
+        ejemplos: ["Bruselas", "Estrasburgo", "Luxemburgo"]
+      en:
+        descripcion: "Geographical location"
+        ejemplos: ["Brussels", "Strasbourg", "Luxembourg"]
+    DATE:
+      es:
+        descripcion: "Fecha específica"
+        ejemplos: ["25 de mayo de 2018", "1 de enero de 2020"]
+      en:
+        descripcion: "Specific date"
+        ejemplos: ["25 May 2018", "1 January 2020"]
+    PERIOD:
+      es:
+        descripcion: "Período de tiempo"
+        ejemplos: ["tres meses", "el plazo de 60 días", "ejercicio 2023"]
+      en:
+        descripcion: "Time period"
+        ejemplos: ["three months", "a period of 60 days", "fiscal year 2023"]
+    NUMBER:
+      es:
+        descripcion: "Número o cantidad"
+        ejemplos: ["1.000.000", "quinientos"]
+      en:
+        descripcion: "Number or quantity"
+        ejemplos: ["1,000,000", "five hundred"]
+    PERCENT:
+      es:
+        descripcion: "Porcentaje"
+        ejemplos: ["25 %", "el 3,5 por ciento"]
+      en:
+        descripcion: "Percentage"
+        ejemplos: ["25%", "3.5 per cent"]
+    QUANTITY:
+      es:
+        descripcion: "Cantidad con unidad"
+        ejemplos: ["500 millones de euros", "10.000 toneladas"]
+      en:
+        descripcion: "Quantity with unit"
+        ejemplos: ["500 million euros", "10,000 tonnes"]
+    EVENT_LEGAL:
+      es:
+        descripcion: "Evento legal o judicial"
+        ejemplos: ["audiencia pública", "procedimiento de infracción"]
+      en:
+        descripcion: "Legal or judicial event"
+        ejemplos: ["public hearing", "infringement procedure"]
+    EVENT_POLICY:
+      es:
+        descripcion: "Evento de política pública"
+        ejemplos: ["Cumbre del Consejo Europeo", "elecciones europeas 2024"]
+      en:
+        descripcion: "Public policy event"
+        ejemplos: ["European Council Summit", "European elections 2024"]
+    ID_LEGAL_ACT:
+      es:
+        descripcion: "Identificador de acto jurídico"
+        ejemplos: ["CELEX 32016R0679", "COM(2020) 825 final"]
+      en:
+        descripcion: "Legal act identifier"
+        ejemplos: ["CELEX 32016R0679", "COM(2020) 825 final"]
+    ID_CASE:
+      es:
+        descripcion: "Identificador de caso judicial"
+        ejemplos: ["Asunto C-311/18", "Asunto T-778/16"]
+      en:
+        descripcion: "Court case identifier"
+        ejemplos: ["Case C-311/18", "Case T-778/16"]
+    PRODUCT:
+      es:
+        descripcion: "Producto regulado"
+        ejemplos: ["dispositivo médico", "producto fitosanitario"]
+      en:
+        descripcion: "Regulated product"
+        ejemplos: ["medical device", "phytosanitary product"]
+    SERVICE:
+      es:
+        descripcion: "Servicio regulado"
+        ejemplos: ["servicio de pago", "servicio de comunicación electrónica"]
+      en:
+        descripcion: "Regulated service"
+        ejemplos: ["payment service", "electronic communications service"]
+    ACTIVITY:
+      es:
+        descripcion: "Actividad económica o regulada"
+        ejemplos: ["tratamiento de datos personales", "comercio electrónico"]
+      en:
+        descripcion: "Economic or regulated activity"
+        ejemplos: ["processing of personal data", "electronic commerce"]
+    PERSON:
+      es:
+        descripcion: "Persona mencionada"
+        ejemplos: ["Ursula von der Leyen", "Christine Lagarde"]
+      en:
+        descripcion: "Person mentioned"
+        ejemplos: ["Ursula von der Leyen", "Christine Lagarde"]
+    ROLE:
+      es:
+        descripcion: "Cargo o función"
+        ejemplos: ["Presidente de la Comisión", "Abogado General"]
+      en:
+        descripcion: "Position or role"
+        ejemplos: ["President of the Commission", "Advocate General"]
+    PROGRAM:
+      es:
+        descripcion: "Programa o iniciativa de la UE"
+        ejemplos: ["Horizonte Europa", "Erasmus+", "NextGenerationEU"]
+      en:
+        descripcion: "EU programme or initiative"
+        ejemplos: ["Horizon Europe", "Erasmus+", "NextGenerationEU"]
+    STANDARD_REFERENCE:
+      es:
+        descripcion: "Referencia a norma técnica"
+        ejemplos: ["ISO 27001", "EN 14683", "IEC 62443"]
+      en:
+        descripcion: "Technical standard reference"
+        ejemplos: ["ISO 27001", "EN 14683", "IEC 62443"]

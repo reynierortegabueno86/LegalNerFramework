@@ -1,0 +1,67 @@
+DIRECTIVA 2014/65/UE DEL PARLAMENTO EUROPEO Y DEL CONSEJO
+de 15 de mayo de 2014
+relativa a los mercados de instrumentos financieros y por la que se modifican la Directiva 2002/92/CE y la Directiva 2011/61/UE
+
+(Texto pertinente a efectos del EEE)
+
+EL PARLAMENTO EUROPEO Y EL CONSEJO DE LA UNIÓN EUROPEA,
+
+Visto el Tratado de Funcionamiento de la Unión Europea, y en particular su artículo 53 apartado 1,
+
+Vista la propuesta de la Comisión Europea,
+
+Previa transmisión del proyecto de acto legislativo a los parlamentos nacionales,
+
+Visto el dictamen del Banco Central Europeo,
+
+Visto el dictamen del Comité Económico y Social Europeo,
+
+De conformidad con el procedimiento legislativo ordinario,
+
+Considerando lo siguiente:
+
+(1) La Directiva 2004/39/CE del Parlamento Europeo y del Consejo fue adoptada para establecer un marco regulatorio para la prestación de servicios de inversión en instrumentos financieros por parte de bancos y empresas de inversión, y para el funcionamiento de mercados regulados en la Unión Europea.
+
+(2) La crisis financiera ha dejado al descubierto deficiencias en el funcionamiento y la transparencia de los mercados financieros. La evolución de los mercados financieros ha puesto de relieve la necesidad de reforzar el marco para la regulación de los mercados de instrumentos financieros, incluidos los casos en que la negociación tiene lugar en mercados extrabursátiles, a fin de aumentar la transparencia, mejorar la protección de los inversores, reforzar la confianza, abordar los ámbitos no regulados y garantizar que se confieran a los supervisores las competencias adecuadas para el desempeño de sus cometidos.
+
+(3) La Autoridad Europea de Valores y Mercados (ESMA) desempeña un papel fundamental en la supervisión de los mercados financieros europeos. La Autoridad Bancaria Europea (EBA) y la Autoridad Europea de Seguros y Pensiones de Jubilación (EIOPA) también contribuyen a la estabilidad del sistema financiero.
+
+Artículo 1
+Objeto y ámbito de aplicación
+
+1. La presente Directiva se aplica a las empresas de inversión, los organismos rectores del mercado, los proveedores de servicios de suministro de datos y las empresas de terceros países que presten servicios de inversión o realicen actividades de inversión a través del establecimiento de una sucursal en la Unión.
+
+2. La presente Directiva establece requisitos en relación con:
+
+a) las condiciones de autorización y funcionamiento de las empresas de inversión;
+b) la prestación de servicios de inversión o la realización de actividades de inversión por empresas de terceros países;
+c) la autorización y el funcionamiento de los mercados regulados;
+d) la autorización y el funcionamiento de los proveedores de servicios de suministro de datos;
+e) la supervisión, la cooperación y la garantía del cumplimiento por las autoridades competentes.
+
+Artículo 5
+Requisitos para la autorización
+
+Los Estados miembros exigirán que la prestación de servicios de inversión o la realización de actividades de inversión como ocupación o actividad habitual se someta a autorización previa de conformidad con las disposiciones del presente capítulo. Dicha autorización será concedida por la autoridad competente del Estado miembro de origen.
+
+La Comisión Europea adoptará actos delegados de conformidad con el artículo 89 a fin de especificar los criterios que las autoridades competentes deberán aplicar para evaluar si las empresas de inversión cumplen su obligación de actuar con honestidad, equidad y profesionalidad en el mejor interés de sus clientes.
+
+El Reglamento (UE) 600/2014 del Parlamento Europeo y del Consejo complementa la presente Directiva estableciendo requisitos uniformes en relación con la divulgación al público de datos sobre operaciones, la comunicación de operaciones a las autoridades competentes, la negociación de derivados en centros organizados, el acceso no discriminatorio a la compensación, el acceso no discriminatorio a la negociación con índices de referencia y las competencias de la ESMA y la EBA.
+
+La aplicación de la presente Directiva deberá coordinarse con el Reglamento (UE) 2016/1011 sobre índices utilizados como referencia en instrumentos financieros y en contratos financieros, así como con el Reglamento Delegado (UE) 2017/565 de la Comisión.
+
+En el Asunto C-658/19, el Tribunal de Justicia de la Unión Europea interpretó las disposiciones de la Directiva 2014/65/UE en relación con la protección del inversor minorista. El Abogado General presentó sus conclusiones el 15 de enero de 2021.
+
+El programa InvestEU proporciona financiación para apoyar a las pequeñas y medianas empresas en su acceso a los mercados de capitales. El Fondo Europeo de Inversiones, como parte del Grupo del Banco Europeo de Inversiones, desempeña un papel clave en este ámbito.
+
+España, Francia, Alemania e Italia han transpuesto la presente Directiva mediante sus respectivas legislaciones nacionales. En España, la transposición se realizó mediante el Real Decreto-ley 21/2017.
+
+La Comisión Nacional del Mercado de Valores (CNMV) de España, la Autorité des Marchés Financiers (AMF) de Francia y la Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin) de Alemania son las autoridades competentes designadas para la aplicación de la presente Directiva en sus respectivos territorios.
+
+El informe anual de la ESMA correspondiente al ejercicio 2023 indica que el volumen de negociación en los mercados regulados de la Unión alcanzó los 15.000 millones de euros, lo que representa un incremento del 12 % respecto al ejercicio anterior.
+
+La presente Directiva cumple con las normas ISO 10962 sobre clasificación de instrumentos financieros y EN 16571 sobre información al consumidor.
+
+SWD(2021) 346 final - Documento de trabajo de los servicios de la Comisión que acompaña al informe sobre la aplicación de la Directiva 2014/65/UE.
+
+Publicado en el DO L 173 de 12.6.2014.

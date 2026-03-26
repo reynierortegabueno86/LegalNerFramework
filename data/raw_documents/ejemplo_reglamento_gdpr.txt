@@ -1,0 +1,74 @@
+REGLAMENTO (UE) 2016/679 DEL PARLAMENTO EUROPEO Y DEL CONSEJO
+de 27 de abril de 2016
+relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos)
+
+EL PARLAMENTO EUROPEO Y EL CONSEJO DE LA UNIÓN EUROPEA,
+
+Visto el Tratado de Funcionamiento de la Unión Europea, y en particular su artículo 16 apartado 2,
+
+Vista la propuesta de la Comisión Europea,
+
+Visto el dictamen del Comité Económico y Social Europeo,
+
+Visto el dictamen del Comité de las Regiones,
+
+De conformidad con el procedimiento legislativo ordinario,
+
+Considerando lo siguiente:
+
+(1) La protección de las personas físicas en relación con el tratamiento de datos personales es un derecho fundamental. El artículo 8 apartado 1 de la Carta de los Derechos Fundamentales de la Unión Europea y el artículo 16 apartado 1 del Tratado de Funcionamiento de la Unión Europea establecen que toda persona tiene derecho a la protección de los datos de carácter personal que le conciernan.
+
+(2) Los principios y normas relativos a la protección de las personas físicas en lo que respecta al tratamiento de sus datos de carácter personal deben, cualquiera que sea la nacionalidad o la residencia de dichas personas, respetar sus libertades y derechos fundamentales, en particular su derecho a la protección de los datos de carácter personal. El presente Reglamento pretende contribuir a la plena realización de un espacio de libertad, seguridad y justicia y de una unión económica, al progreso económico y social, al refuerzo y la convergencia de las economías dentro del mercado interior, así como al bienestar de las personas físicas.
+
+(3) La Directiva 95/46/CE del Parlamento Europeo y del Consejo buscaba armonizar la protección de los derechos y las libertades fundamentales de las personas físicas en relación con las actividades de tratamiento de datos de carácter personal y garantizar la libre circulación de estos datos entre los Estados miembros.
+
+Artículo 1
+Objeto
+
+1. El presente Reglamento establece las normas relativas a la protección de las personas físicas en lo que respecta al tratamiento de los datos personales y las normas relativas a la libre circulación de dichos datos.
+
+2. El presente Reglamento protege los derechos y libertades fundamentales de las personas físicas y, en particular, su derecho a la protección de los datos personales.
+
+3. La libre circulación de los datos personales en la Unión no podrá ser restringida ni prohibida por motivos relacionados con la protección de las personas físicas en lo que respecta al tratamiento de datos personales.
+
+Artículo 2
+Ámbito de aplicación material
+
+1. El presente Reglamento se aplica al tratamiento total o parcialmente automatizado de datos personales, así como al tratamiento no automatizado de datos personales contenidos o destinados a ser incluidos en un fichero.
+
+2. El presente Reglamento no se aplica al tratamiento de datos personales:
+
+a) en el ejercicio de una actividad no comprendida en el ámbito de aplicación del Derecho de la Unión;
+b) por parte de los Estados miembros cuando lleven a cabo actividades comprendidas en el ámbito de aplicación del capítulo 2 del título V del TUE;
+c) efectuado por una persona física en el ejercicio de actividades exclusivamente personales o domésticas;
+d) por parte de las autoridades competentes con fines de prevención, investigación, detección o enjuiciamiento de infracciones penales, o de ejecución de sanciones penales, incluida la protección frente a amenazas a la seguridad pública y su prevención.
+
+Artículo 3
+Ámbito de aplicación territorial
+
+1. El presente Reglamento se aplica al tratamiento de datos personales en el contexto de las actividades de un establecimiento del responsable o del encargado en la Unión, independientemente de que el tratamiento tenga lugar en la Unión o no.
+
+2. El presente Reglamento se aplica al tratamiento de datos personales de interesados que residan en la Unión por parte de un responsable o encargado no establecido en la Unión, cuando las actividades de tratamiento estén relacionadas con:
+
+a) la oferta de bienes o servicios a dichos interesados en la Unión, independientemente de si a estos se les requiere su pago, o
+b) el control de su comportamiento, en la medida en que este tenga lugar en la Unión.
+
+La Autoridad Europea de Protección de Datos y el Comité Europeo de Protección de Datos supervisan la aplicación del presente Reglamento. El Banco Central Europeo y el Banco Europeo de Inversiones también están sujetos a las disposiciones del presente Reglamento en la medida en que traten datos personales.
+
+La Comisión Europea presentará al Parlamento Europeo y al Consejo un informe sobre la evaluación y revisión del presente Reglamento antes del 25 de mayo de 2020. El informe deberá tener en cuenta la experiencia de los Estados miembros como España, Francia, Alemania, Italia, Países Bajos, Bélgica y Luxemburgo en la aplicación del Reglamento.
+
+En relación con la Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales de España, esta normativa complementa las disposiciones del presente Reglamento a nivel nacional. El Real Decreto-ley 5/2018 también establece medidas urgentes de adaptación del ordenamiento jurídico español al marco normativo europeo.
+
+El presente Reglamento es conforme con la norma ISO 27001 sobre sistemas de gestión de la seguridad de la información y con la norma EN 14683 sobre mascarillas quirúrgicas.
+
+El presupuesto asignado para la implementación del presente Reglamento asciende a 500 millones de euros durante el período 2018-2024. Se estima que el 75 % de las empresas de la Unión deberán adaptar sus sistemas de tratamiento de datos personales.
+
+El Tribunal de Justicia de la Unión Europea, en su sentencia en el Asunto C-311/18 (Schrems II), declaró inválida la Decisión de la Comisión relativa al Escudo de la Privacidad UE-EE.UU. Esta sentencia tiene implicaciones significativas para las transferencias internacionales de datos.
+
+El programa Horizonte Europa destina fondos específicos para la investigación en materia de protección de datos y ciberseguridad. El Mecanismo de Recuperación y Resiliencia también incluye partidas para la digitalización segura de la administración pública.
+
+El Presidente de la Comisión Europea y el Alto Representante de la Unión para Asuntos Exteriores y Política de Seguridad coordinarán las acciones necesarias para garantizar la coherencia de la política de protección de datos en el ámbito internacional.
+
+COM(2020) 825 final — Propuesta de Reglamento del Parlamento Europeo y del Consejo relativo a un mercado único de servicios digitales (Ley de Servicios Digitales).
+
+Documento publicado en el DO L 119 de 4.5.2016.
